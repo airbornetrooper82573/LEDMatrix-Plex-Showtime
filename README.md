@@ -1,4 +1,4 @@
-# LEDMatrix Plex Showtime
+# Showtime
 
 Native Plex media display plugin for [ChuckBuilds/LEDMatrix](https://github.com/ChuckBuilds/LEDMatrix), inspired by Tronbyt's Plex Showtime app.
 
@@ -120,3 +120,8 @@ Inspired by:
 ## License
 
 Intended for use with the LEDMatrix ecosystem. Add the license you prefer for redistribution before publishing broadly.
+
+
+## Showtime 2.0.0 (preview)
+
+Select `media_provider` in plugin configuration (default `plex`). Existing Plex settings and internal plugin ID remain unchanged. For Tofa set `tofa_url` and `tofa_api_key` (read-only, direct server connection). For Silo set `silo_url` and `silo_api_key` (admin-owned key scoped to `admin:sessions:summary:read`). Never commit credentials. Tofa and Silo currently support Now Playing only; Plex library/history options are ignored for those providers. Silo summary does not expose artwork or usernames; use account IDs for filtering. Tofa artwork is best effort; its Now Playing response may omit media type and episode details. Unknown types display only when both movie and TV filters are enabled. New providers require live-server verification before production use.
