@@ -1,11 +1,11 @@
 {
   "id": "plex-showtime",
-  "name": "Plex Showtime",
-  "version": "1.9.1",
-  "description": "Native Plex media display for LEDMatrix with full scrolling movie and TV titles, independently scrolling episode names, balanced rotation, series artwork, and Now Playing user filtering.",
+  "name": "Showtime",
+  "version": "2.0.0",
+  "description": "Media display for Plex, Tofa and Silo with scrolling titles and Now Playing filters.",
   "author": "airbornetrooper82573",
-  "entry_point": "manager_v18.py",
-  "class_name": "PlexShowtimePlugin",
+  "entry_point": "manager_v19.py",
+  "class_name": "ShowtimePlugin",
   "category": "media",
   "tags": [
     "plex",
@@ -13,7 +13,9 @@
     "movies",
     "tv",
     "music",
-    "marquee"
+    "marquee",
+    "tofa",
+    "silo"
   ],
   "display_modes": [
     "plex-showtime"
@@ -24,6 +26,12 @@
     ">=2.0.0"
   ],
   "versions": [
+    {
+      "version": "2.0.0",
+      "released": "2026-12-13",
+      "ledmatrix_min": "2.0.0",
+      "notes": "Add selectable Tofa and Silo Now Playing providers; retain Plex plugin ID and renderer."
+    },
     {
       "version": "1.9.1",
       "released": "2026-10-31",
