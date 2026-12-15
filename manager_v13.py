@@ -1,4 +1,4 @@
-"""Plex Showtime v1.6.1 for ChuckBuilds LEDMatrix.
+"""Showtime v1.6.1 for ChuckBuilds LEDMatrix.
 
 Improves movie and TV text scrolling reliability by integrating with
 DisplayManager.set_scrolling_state(), adding a configurable trigger ratio, and
@@ -14,7 +14,7 @@ from manager_v12 import PlexShowtimePlugin as PlexShowtimePluginV160
 
 
 class PlexShowtimePlugin(PlexShowtimePluginV160):
-    """Plex Showtime with LEDMatrix-native scroll-state integration."""
+    """Showtime with LEDMatrix-native scroll-state integration."""
 
     def __init__(self, plugin_id, config, display_manager, cache_manager, plugin_manager):
         super().__init__(plugin_id, config, display_manager, cache_manager, plugin_manager)
@@ -22,7 +22,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV160):
             0.50, min(1.00, float(config.get("scroll_trigger_ratio", 0.85)))
         )
         self.logger.info(
-            "Plex Showtime v1.6.1 scrolling: trigger_ratio=%.2f display=%dx%d",
+            "Showtime v1.6.1 scrolling: trigger_ratio=%.2f display=%dx%d",
             self.scroll_trigger_ratio,
             self.W,
             self.H,
@@ -53,7 +53,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV160):
         )
 
         self.logger.info(
-            "Plex Showtime scroll check TV: area=%d threshold=%d "
+            "Showtime scroll check TV: area=%d threshold=%d "
             "show_width=%d show_scroll=%s episode_width=%d episode_scroll=%s "
             "show='%s' episode='%s'",
             g["w"],
@@ -84,7 +84,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV160):
         needed = title_width > threshold
 
         self.logger.info(
-            "Plex Showtime scroll check title: type=%s area=%d threshold=%d "
+            "Showtime scroll check title: type=%s area=%d threshold=%d "
             "text_width=%d scroll=%s title='%s'",
             getattr(item, "media_type", "unknown"),
             width,
@@ -100,7 +100,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV160):
 
         LEDMatrix exposes set_scrolling_state() specifically so animated
         plugins can prevent deferred display work from racing with an active
-        scroll. Older Plex Showtime releases updated frames without setting
+        scroll. Older Showtime releases updated frames without setting
         this state, which could make scrolling appear static or intermittent.
         """
         scrolling_state_set = False
@@ -110,7 +110,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV160):
                 scrolling_state_set = True
 
             self.logger.info(
-                "Plex Showtime scroll START: title='%s' duration=%.1fs fps=%d",
+                "Showtime scroll START: title='%s' duration=%.1fs fps=%d",
                 self._title_for_item(item),
                 duration,
                 self.title_scroll_fps,
@@ -123,7 +123,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV160):
                 except Exception as exc:
                     self.logger.debug("Could not release scrolling state: %s", exc)
             self.logger.info(
-                "Plex Showtime scroll STOP: title='%s'",
+                "Showtime scroll STOP: title='%s'",
                 self._title_for_item(item) if item is not None else "<none>",
             )
 

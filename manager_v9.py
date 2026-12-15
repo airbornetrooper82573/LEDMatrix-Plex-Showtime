@@ -1,4 +1,4 @@
-"""Plex Showtime v1.5.1 for ChuckBuilds LEDMatrix.
+"""Showtime v1.5.1 for ChuckBuilds LEDMatrix.
 
 Fixes Recently Added TV resolution when Plex returns show/season keys that
 already end in /children. Resolved episodes explicitly retain the series name
@@ -11,11 +11,11 @@ from manager_v8 import PlexShowtimePlugin as PlexShowtimePluginV150
 
 
 class PlexShowtimePlugin(PlexShowtimePluginV150):
-    """Plex Showtime with corrected TV container-to-episode resolution."""
+    """Showtime with corrected TV container-to-episode resolution."""
 
     def __init__(self, plugin_id, config, display_manager, cache_manager, plugin_manager):
         super().__init__(plugin_id, config, display_manager, cache_manager, plugin_manager)
-        self.logger.info("Plex Showtime v1.5.1 corrected TV metadata resolution enabled")
+        self.logger.info("Showtime v1.5.1 corrected TV metadata resolution enabled")
 
     @staticmethod
     def _metadata_base_key(key: str) -> str:
@@ -105,7 +105,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV150):
 
         if not candidates:
             self.logger.warning(
-                "Plex Showtime could not find an episode beneath TV %s '%s' (%s)",
+                "Showtime could not find an episode beneath TV %s '%s' (%s)",
                 media_type,
                 show_name or "<unknown>",
                 base_key,
@@ -125,7 +125,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV150):
         item = candidates[0][1]
 
         self.logger.info(
-            "Plex Showtime resolved Recently Added TV: show='%s' episode='%s' code=%s",
+            "Showtime resolved Recently Added TV: show='%s' episode='%s' code=%s",
             item.grandparent_title or show_name or "<unknown>",
             item.title or "<unknown>",
             self._episode_code(item) or "<none>",

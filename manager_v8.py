@@ -1,4 +1,4 @@
-"""Plex Showtime v1.5.0 for ChuckBuilds LEDMatrix.
+"""Showtime v1.5.0 for ChuckBuilds LEDMatrix.
 
 Adds optional horizontal marquee scrolling for oversized media titles while
 keeping short titles static. Scrolling runs only for the active display window
@@ -25,7 +25,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV142):
         self._scroll_generation = 0
         self._scroll_lock = threading.Lock()
         self.logger.info(
-            "Plex Showtime v1.5.0 title scroll: enabled=%s speed=%.1f pause=%.2f gap=%d fps=%d",
+            "Showtime v1.5.0 title scroll: enabled=%s speed=%.1f pause=%.2f gap=%d fps=%d",
             self.enable_title_scroll,
             self.title_scroll_speed,
             self.title_scroll_pause,
@@ -145,7 +145,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV142):
                     target=self._scroll_worker,
                     args=(generation, item, duration),
                     daemon=True,
-                    name="plex-showtime-title-scroll",
+                    name="showtime-title-scroll",
                 )
                 thread.start()
                 self.logger.debug("Started title marquee for '%s'", self._title_for_item(item))

@@ -1,4 +1,4 @@
-"""Plex Showtime v1.6.2 for ChuckBuilds LEDMatrix.
+"""Showtime v1.6.2 for ChuckBuilds LEDMatrix.
 
 Improves TV episode-line scrolling with its own trigger ratio and moves the
 standard movie/media marquee onto measured font geometry so subtitle glyphs
@@ -13,7 +13,7 @@ from manager_v13 import PlexShowtimePlugin as PlexShowtimePluginV161
 
 
 class PlexShowtimePlugin(PlexShowtimePluginV161):
-    """Plex Showtime with reliable TV subtitle scrolling and measured movie rows."""
+    """Showtime with reliable TV subtitle scrolling and measured movie rows."""
 
     def __init__(self, plugin_id, config, display_manager, cache_manager, plugin_manager):
         super().__init__(plugin_id, config, display_manager, cache_manager, plugin_manager)
@@ -24,7 +24,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV161):
         self.media_row_gap = max(0, min(4, int(config.get("media_row_gap", 1))))
 
         self.logger.info(
-            "Plex Showtime v1.6.2: title_trigger=%.2f episode_trigger=%.2f media_row_gap=%d",
+            "Showtime v1.6.2: title_trigger=%.2f episode_trigger=%.2f media_row_gap=%d",
             self.scroll_trigger_ratio,
             self.episode_scroll_trigger_ratio,
             self.media_row_gap,
@@ -54,7 +54,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV161):
         )
 
         self.logger.info(
-            "Plex Showtime scroll check TV v1.6.2: area=%d "
+            "Showtime scroll check TV v1.6.2: area=%d "
             "title_threshold=%d show_width=%d show_scroll=%s "
             "episode_threshold=%d episode_width=%d episode_scroll=%s "
             "show='%s' episode='%s'",

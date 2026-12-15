@@ -1,4 +1,4 @@
-"""Plex Showtime v1.7.0 for ChuckBuilds LEDMatrix.
+"""Showtime v1.7.0 for ChuckBuilds LEDMatrix.
 
 Fixes the scrolling lifecycle for LEDMatrix's repeated display() dispatch model.
 LEDMatrix calls display() many times while a mode is active; earlier releases
@@ -16,7 +16,7 @@ from manager_v14 import PlexShowtimePlugin as PlexShowtimePluginV162
 
 
 class PlexShowtimePlugin(PlexShowtimePluginV162):
-    """Plex Showtime with persistent per-item scroll sessions."""
+    """Showtime with persistent per-item scroll sessions."""
 
     def __init__(self, plugin_id, config, display_manager, cache_manager, plugin_manager):
         super().__init__(plugin_id, config, display_manager, cache_manager, plugin_manager)
@@ -27,7 +27,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV162):
         self._active_scroll_generation = 0
 
         self.logger.info(
-            "Plex Showtime v1.7.0 persistent scroll sessions enabled: duration=%.1fs",
+            "Showtime v1.7.0 persistent scroll sessions enabled: duration=%.1fs",
             float(self.config.get("display_duration", 20)),
         )
 
@@ -53,7 +53,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV162):
         try:
             self._scroll_worker(generation, item, duration)
         except Exception as exc:
-            self.logger.error("Plex Showtime scroll session failed: %s", exc, exc_info=True)
+            self.logger.error("Showtime scroll session failed: %s", exc, exc_info=True)
         finally:
             # Keep the item/deadline marker until the slot expires. The core may
             # call display() again during the final fraction of a second after
@@ -89,7 +89,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV162):
             target=self._scroll_session_worker,
             args=(generation, item, duration),
             daemon=True,
-            name="plex-showtime-scroll-session",
+            name="showtime-scroll-session",
         )
 
         with self._session_lock:
@@ -99,7 +99,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV162):
             self._active_scroll_generation = generation
 
         self.logger.info(
-            "Plex Showtime scroll SESSION START: type=%s title='%s' duration=%.1fs",
+            "Showtime scroll SESSION START: type=%s title='%s' duration=%.1fs",
             getattr(item, "media_type", "unknown"),
             self._title_for_item(item),
             duration,

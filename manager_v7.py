@@ -1,4 +1,4 @@
-"""Plex Showtime v1.4.2 for ChuckBuilds LEDMatrix.
+"""Showtime v1.4.2 for ChuckBuilds LEDMatrix.
 
 Resolves Recently Added TV show/season containers to their newest episode so
 marquee output can reliably show both the series name and episode title.
@@ -10,7 +10,7 @@ from manager_v6 import PlexShowtimePlugin as PlexShowtimePluginV141
 
 
 class PlexShowtimePlugin(PlexShowtimePluginV141):
-    """Plex Showtime with reliable show + episode names for Recently Added TV."""
+    """Showtime with reliable show + episode names for Recently Added TV."""
 
     def __init__(self, plugin_id, config, display_manager, cache_manager, plugin_manager):
         super().__init__(plugin_id, config, display_manager, cache_manager, plugin_manager)
@@ -18,7 +18,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV141):
             config.get("resolve_recent_tv_to_episode", True)
         )
         self.logger.info(
-            "Plex Showtime v1.4.2 TV container resolution enabled=%s",
+            "Showtime v1.4.2 TV container resolution enabled=%s",
             self.resolve_recent_tv_to_episode,
         )
 
@@ -130,7 +130,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV141):
                 break
 
         self.logger.info(
-            "Plex Showtime RECENTLY ADDED v1.4.2: Plex types=%s selected=%s "
+            "Showtime RECENTLY ADDED v1.4.2: Plex types=%s selected=%s "
             "pool=%d resolved_tv=%d failed_resolutions=%d suppressed=%d",
             raw_types or "none",
             counts,

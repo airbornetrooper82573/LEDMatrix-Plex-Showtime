@@ -1,4 +1,4 @@
-"""Native Plex Showtime plugin for ChuckBuilds LEDMatrix.
+"""Native Showtime plugin for ChuckBuilds LEDMatrix.
 
 Optimized for ultra-wide LEDMatrix installations such as five chained 64x32
 panels (320x32). Displays Plex playback, recently added, recently played, or
@@ -40,7 +40,7 @@ class PlexItem:
     def display_title(self) -> str:
         if self.media_type == "episode" and self.grandparent_title:
             return self.grandparent_title
-        return self.title or self.parent_title or self.grandparent_title or "Plex"
+        return self.title or self.parent_title or self.grandparent_title or "Showtime"
 
     @property
     def subtitle(self) -> str:
@@ -109,7 +109,7 @@ class PlexShowtimePlugin(BasePlugin):
         self._font_title = self._load_font(self.title_font_size)
 
         self.logger.info(
-            "Plex Showtime initialized for %dx%d (layout=%s, ultra-wide=%s)",
+            "Showtime initialized for %dx%d (layout=%s, ultra-wide=%s)",
             self.W,
             self.H,
             self.display_layout,
@@ -135,7 +135,7 @@ class PlexShowtimePlugin(BasePlugin):
         url = f"{self.plex_url}{path}{sep}X-Plex-Token={urllib.parse.quote(self.plex_token)}"
         try:
             req = urllib.request.Request(
-                url, headers={"User-Agent": "LEDMatrix-Plex-Showtime/1.1.1"}
+                url, headers={"User-Agent": "LEDMatrix-Showtime/1.1.1"}
             )
             with urllib.request.urlopen(req, timeout=8) as response:
                 return ET.fromstring(response.read())
@@ -273,7 +273,7 @@ class PlexShowtimePlugin(BasePlugin):
         url += f"{sep}X-Plex-Token={urllib.parse.quote(self.plex_token)}"
         try:
             req = urllib.request.Request(
-                url, headers={"User-Agent": "LEDMatrix-Plex-Showtime/1.1.1"}
+                url, headers={"User-Agent": "LEDMatrix-Showtime/1.1.1"}
             )
             with urllib.request.urlopen(req, timeout=10) as response:
                 return Image.open(io.BytesIO(response.read())).convert("RGB")
@@ -299,7 +299,7 @@ class PlexShowtimePlugin(BasePlugin):
             self.current_item = None
             self.current_image = None
             self.last_error = str(exc)
-            self.logger.error("Plex Showtime update failed: %s", exc, exc_info=True)
+            self.logger.error("Showtime update failed: %s", exc, exc_info=True)
 
     def has_live_content(self) -> bool:
         if not self.live_priority or not self.show_playing:
@@ -438,7 +438,7 @@ class PlexShowtimePlugin(BasePlugin):
             self.display_manager.update_display()
             return True
         except Exception as exc:
-            self.logger.error("Plex Showtime display failed: %s", exc, exc_info=True)
+            self.logger.error("Showtime display failed: %s", exc, exc_info=True)
             return False
 
     def validate_config(self):

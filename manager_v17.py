@@ -1,4 +1,4 @@
-"""Plex Showtime v1.9.0 for ChuckBuilds LEDMatrix.
+"""Showtime v1.9.0 for ChuckBuilds LEDMatrix.
 
 Adds three quality-of-life upgrades on top of the proven v1.8.0 behavior:
 - balanced round-robin selection across non-live sources and Recently Added media categories
@@ -14,7 +14,7 @@ from manager_v16 import PlexShowtimePlugin as PlexShowtimePluginV180
 
 
 class PlexShowtimePlugin(PlexShowtimePluginV180):
-    """Plex Showtime with fairer rotation and richer Plex presentation."""
+    """Showtime with fairer rotation and richer Plex presentation."""
 
     def __init__(self, plugin_id, config, display_manager, cache_manager, plugin_manager):
         super().__init__(plugin_id, config, display_manager, cache_manager, plugin_manager)
@@ -32,7 +32,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV180):
         self._recent_category_index = 0
 
         self.logger.info(
-            "Plex Showtime v1.9.0: balanced_rotation=%s series_tv_art=%s "
+            "Showtime v1.9.0: balanced_rotation=%s series_tv_art=%s "
             "show_now_playing_user=%s",
             self.balanced_rotation,
             self.prefer_series_artwork_for_tv,
@@ -80,7 +80,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV180):
             if not allowed:
                 rejected += 1
                 self.logger.info(
-                    "Plex Showtime Now Playing rejected user='%s' identities=%s title='%s'",
+                    "Showtime Now Playing rejected user='%s' identities=%s title='%s'",
                     display_user,
                     identities,
                     element.get("title") or element.get("grandparentTitle") or "<unknown>",
@@ -101,7 +101,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV180):
             accepted += 1
 
             self.logger.info(
-                "Plex Showtime Now Playing accepted user='%s' title='%s'",
+                "Showtime Now Playing accepted user='%s' title='%s'",
                 display_user,
                 item.display_title,
             )
@@ -110,7 +110,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV180):
                 break
 
         self.logger.info(
-            "Plex Showtime Now Playing result: accepted=%d rejected=%d "
+            "Showtime Now Playing result: accepted=%d rejected=%d "
             "missing_user=%d allowlist=%s",
             accepted,
             rejected,
@@ -188,7 +188,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV180):
             self._recent_category_index = (idx + 1) % len(order)
             choice = random.choice(pool)
             self.logger.info(
-                "Plex Showtime balanced Recently Added selection: category=%s title='%s'",
+                "Showtime balanced Recently Added selection: category=%s title='%s'",
                 category,
                 choice.display_title,
             )
@@ -199,7 +199,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV180):
         """Keep Now Playing priority, then fairly rotate the enabled non-live sources."""
         playing = self._playing_items()
         if playing:
-            self.logger.info("Plex Showtime selected active playback")
+            self.logger.info("Showtime selected active playback")
             return random.choice(playing)
 
         sources = []
@@ -236,7 +236,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV180):
                 else:
                     choice = random.choice(items)
                 self.logger.info(
-                    "Plex Showtime balanced source selection: source=%s title='%s'",
+                    "Showtime balanced source selection: source=%s title='%s'",
                     name,
                     choice.display_title,
                 )

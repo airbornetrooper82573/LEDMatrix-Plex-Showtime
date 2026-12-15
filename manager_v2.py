@@ -1,4 +1,4 @@
-"""Plex Showtime v1.1.2 for ChuckBuilds LEDMatrix.
+"""Showtime v1.1.2 for ChuckBuilds LEDMatrix.
 
 Robust Plex XML parsing, useful diagnostics, and a 320x32-friendly marquee
 layout for five chained 64x32 panels.
@@ -38,7 +38,7 @@ class PlexItem:
     def display_title(self) -> str:
         if self.media_type == "episode" and self.grandparent_title:
             return self.grandparent_title
-        return self.title or self.parent_title or self.grandparent_title or "Plex"
+        return self.title or self.parent_title or self.grandparent_title or "Showtime"
 
     @property
     def subtitle(self) -> str:
@@ -96,7 +96,7 @@ class PlexShowtimePlugin(BasePlugin):
         self._font_title = self._load_font(self.title_font_size)
 
         self.logger.info(
-            "Plex Showtime v1.1.2 initialized: %dx%d url=%s filters(movie=%s tv=%s music=%s)",
+            "Showtime v1.1.2 initialized: %dx%d url=%s filters(movie=%s tv=%s music=%s)",
             self.W, self.H, self.plex_url or "<missing>",
             self.filter_movies, self.filter_tv, self.filter_music,
         )
@@ -124,8 +124,8 @@ class PlexShowtimePlugin(BasePlugin):
             headers={
                 "X-Plex-Token": self.plex_token,
                 "Accept": "application/xml,text/xml,*/*",
-                "User-Agent": "LEDMatrix-Plex-Showtime/1.1.2",
-                "X-Plex-Product": "LEDMatrix Plex Showtime",
+                "User-Agent": "LEDMatrix-Showtime/1.1.2",
+                "X-Plex-Product": "Showtime",
                 "X-Plex-Version": "1.1.2",
                 "X-Plex-Client-Identifier": "ledmatrix-plex-showtime",
             },
@@ -205,7 +205,7 @@ class PlexShowtimePlugin(BasePlugin):
                 break
 
         self.logger.info(
-            "Plex Showtime source '%s': Plex types=%s usable=%d",
+            "Showtime source '%s': Plex types=%s usable=%d",
             source, raw_types or "none", len(items),
         )
         return items
@@ -248,7 +248,7 @@ class PlexShowtimePlugin(BasePlugin):
             elif t == "artist" and self.filter_music:
                 sections.append((key, t))
 
-        self.logger.info("Plex Showtime library sections eligible=%s", sections)
+        self.logger.info("Showtime library sections eligible=%s", sections)
         random.shuffle(sections)
         for key, section_type in sections:
             if section_type == "show":
@@ -263,7 +263,7 @@ class PlexShowtimePlugin(BasePlugin):
     def _choose_item(self) -> Optional[PlexItem]:
         playing = self._playing_items()
         if playing:
-            self.logger.info("Plex Showtime selected active playback")
+            self.logger.info("Showtime selected active playback")
             return random.choice(playing)
 
         getters = []
@@ -279,7 +279,7 @@ class PlexShowtimePlugin(BasePlugin):
             items = getter()
             if items:
                 choice = random.choice(items)
-                self.logger.info("Plex Showtime selected '%s' from %s", choice.display_title, choice.source)
+                self.logger.info("Showtime selected '%s' from %s", choice.display_title, choice.source)
                 return choice
 
         if not self.last_error:
@@ -302,7 +302,7 @@ class PlexShowtimePlugin(BasePlugin):
             url,
             headers={
                 "X-Plex-Token": self.plex_token,
-                "User-Agent": "LEDMatrix-Plex-Showtime/1.1.2",
+                "User-Agent": "LEDMatrix-Showtime/1.1.2",
             },
         )
         try:
@@ -326,7 +326,7 @@ class PlexShowtimePlugin(BasePlugin):
         except Exception as exc:
             self.current_item = None
             self.current_image = None
-            self.last_error = f"Plex Showtime error: {exc}"
+            self.last_error = f"Showtime error: {exc}"
             self.logger.error("Update failed: %s", exc, exc_info=True)
 
     def has_live_content(self) -> bool:

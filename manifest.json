@@ -1,6 +1,6 @@
 {
   "id": "plex-showtime",
-  "name": "Plex Showtime",
+  "name": "Showtime",
   "version": "1.9.1",
   "description": "Native Plex media display for LEDMatrix with full scrolling movie and TV titles, independently scrolling episode names, balanced rotation, series artwork, and Now Playing user filtering.",
   "author": "airbornetrooper82573",
@@ -142,7 +142,7 @@
       "version": "1.0.0",
       "released": "2026-09-09",
       "ledmatrix_min": "2.0.0",
-      "notes": "Initial native Plex Showtime release"
+      "notes": "Initial native Showtime release"
     }
   ]
 }

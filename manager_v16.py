@@ -1,4 +1,4 @@
-"""Plex Showtime v1.8.0 for ChuckBuilds LEDMatrix.
+"""Showtime v1.8.0 for ChuckBuilds LEDMatrix.
 
 Adds an optional Now Playing user allowlist. When configured, active Plex
 sessions are eligible only when their nested <User> metadata matches one of
@@ -12,7 +12,7 @@ from manager_v15 import PlexShowtimePlugin as PlexShowtimePluginV170
 
 
 class PlexShowtimePlugin(PlexShowtimePluginV170):
-    """Plex Showtime with per-user filtering for active playback sessions."""
+    """Showtime with per-user filtering for active playback sessions."""
 
     def __init__(self, plugin_id, config, display_manager, cache_manager, plugin_manager):
         super().__init__(plugin_id, config, display_manager, cache_manager, plugin_manager)
@@ -26,7 +26,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV170):
         }
 
         self.logger.info(
-            "Plex Showtime v1.8.0 Now Playing user filter: %s",
+            "Showtime v1.8.0 Now Playing user filter: %s",
             self.now_playing_users if self.now_playing_users else "ALL USERS",
         )
 
@@ -88,7 +88,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV170):
             if not allowed:
                 rejected += 1
                 self.logger.info(
-                    "Plex Showtime Now Playing rejected user='%s' identities=%s title='%s'",
+                    "Showtime Now Playing rejected user='%s' identities=%s title='%s'",
                     display_user,
                     identities,
                     element.get("title") or element.get("grandparentTitle") or "<unknown>",
@@ -107,7 +107,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV170):
             accepted += 1
 
             self.logger.info(
-                "Plex Showtime Now Playing accepted user='%s' title='%s'",
+                "Showtime Now Playing accepted user='%s' title='%s'",
                 display_user,
                 item.display_title,
             )
@@ -116,7 +116,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV170):
                 break
 
         self.logger.info(
-            "Plex Showtime Now Playing user filter result: accepted=%d rejected=%d "
+            "Showtime Now Playing user filter result: accepted=%d rejected=%d "
             "missing_user=%d allowlist=%s",
             accepted,
             rejected,

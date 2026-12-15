@@ -1,4 +1,4 @@
-"""Plex Showtime v1.2.0 for ChuckBuilds LEDMatrix.
+"""Showtime v1.2.0 for ChuckBuilds LEDMatrix.
 
 Adds independent Recently Added pool limits for movies, TV, and music while
 retaining the robust Plex parsing and ultra-wide renderer from v1.1.2.
@@ -10,7 +10,7 @@ from manager_v2 import PlexItem, PlexShowtimePlugin as PlexShowtimePluginV112
 
 
 class PlexShowtimePlugin(PlexShowtimePluginV112):
-    """Plex Showtime with independent Recently Added category limits."""
+    """Showtime with independent Recently Added category limits."""
 
     def __init__(self, plugin_id, config, display_manager, cache_manager, plugin_manager):
         super().__init__(plugin_id, config, display_manager, cache_manager, plugin_manager)
@@ -26,7 +26,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV112):
         )
 
         self.logger.info(
-            "Plex Showtime v1.2.0 Recently Added limits: movies=%d tv=%d music=%d",
+            "Showtime v1.2.0 Recently Added limits: movies=%d tv=%d music=%d",
             self.recently_added_movies_limit,
             self.recently_added_tv_limit,
             self.recently_added_music_limit,
@@ -102,7 +102,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV112):
                 break
 
         self.logger.info(
-            "Plex Showtime Recently Added: Plex types=%s selected=%s pool=%d",
+            "Showtime Recently Added: Plex types=%s selected=%s pool=%d",
             raw_types or "none",
             counts,
             len(items),

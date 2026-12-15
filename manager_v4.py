@@ -1,4 +1,4 @@
-"""Plex Showtime v1.3.0 for ChuckBuilds LEDMatrix.
+"""Showtime v1.3.0 for ChuckBuilds LEDMatrix.
 
 Adds granular Recently Added TV show/episode limits plus independent
 Recently Played limits for movies, TV, and music. Backward compatible with
@@ -11,7 +11,7 @@ from manager_v3 import PlexItem, PlexShowtimePlugin as PlexShowtimePluginV120
 
 
 class PlexShowtimePlugin(PlexShowtimePluginV120):
-    """Plex Showtime with granular source/category rotation limits."""
+    """Showtime with granular source/category rotation limits."""
 
     def __init__(self, plugin_id, config, display_manager, cache_manager, plugin_manager):
         super().__init__(plugin_id, config, display_manager, cache_manager, plugin_manager)
@@ -37,7 +37,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV120):
         )
 
         self.logger.info(
-            "Plex Showtime v1.3.0 limits: added(movie=%d shows=%d episodes=%d music=%d) "
+            "Showtime v1.3.0 limits: added(movie=%d shows=%d episodes=%d music=%d) "
             "played(movie=%d tv=%d music=%d)",
             self.recently_added_movies_limit,
             self.recently_added_tv_shows_limit,
@@ -127,7 +127,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV120):
                 break
 
         self.logger.info(
-            "Plex Showtime %s: Plex types=%s selected=%s pool=%d",
+            "Showtime %s: Plex types=%s selected=%s pool=%d",
             source,
             raw_types or "none",
             counts,
