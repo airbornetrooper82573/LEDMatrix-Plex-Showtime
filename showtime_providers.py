@@ -16,6 +16,7 @@ def valid_url(url):
 class Provider:
     def __init__(self, name, url, key):
         self.name, self.url, self.key = name, url.rstrip("/"), key
+        self.profile_id = ""
         self.opener = build_opener(NoRedirect())
 
     def read(self, path, limit=4*1024*1024):
@@ -24,11 +25,29 @@ class Provider:
         if not path.startswith("/") or path.startswith("//"):
             raise ValueError("Invalid endpoint")
         req = Request(self.url + path, headers={"Authorization": "Bearer " + self.key, "Accept": "application/json, image/*"})
+        if self.profile_id:
+            req.add_header("X-Profile-Id", self.profile_id)
         with self.opener.open(req, timeout=8) as response:
             data = response.read(limit+1)
         if len(data) > limit:
             raise ValueError("Response too large")
         return data
+
+    def artwork(self, media_id, kind):
+        path = "/api/v1/artwork/" + quote(media_id, safe="") + "/" + kind
+        limit = 8 * 1024 * 1024
+        try:
+            return self.read(path, limit)
+        except HTTPError as error:
+            # Tofa redirects to its own image cache. Never forward the key
+            # to an absolute URL, a different endpoint or a second redirect.
+            target = error.headers.get("Location", "")
+            error.close()
+            if error.code != 302 or not re.fullmatch(
+                r"/cache/images/(?:backdrops|posters)/[a-zA-Z0-9_-]+[.](?:jpe?g|png|webp)", target, re.I
+            ):
+                raise
+        return self.read(target, limit)
 
     def sessions(self):
         path, field = ("/api/v1/system/activity/now-playing", "sessions") if self.name == "tofa" else ("/api/v2/admin/sessions/summary?limit=100", "items")
@@ -47,7 +66,7 @@ def normalize(provider, row):
     episode = val("episode_number", "episode")
     kind = val("media_type", "item_type", "type").lower()
     if provider == "tofa" and not series:
-        match = re.match(r"^(.+?)\s+S(\d+)E(\d+)(?:\s*[-:–]\s*(.*))?$", title, re.I)
+        match = re.match(r"^(.+?)\s+(?:[-–—]\s+)?S(\d+)E(\d+)(?:\s*[-:–—]\s*(.*))?$", title, re.I)
         if match:
             series, season, episode, title = match.groups()
             title = title or ""

@@ -1,7 +1,7 @@
 {
   "id": "plex-showtime",
   "name": "Showtime",
-  "version": "2.0.0",
+  "version": "2.1.1",
   "description": "Media display for Plex, Tofa and Silo with scrolling titles and Now Playing filters.",
   "author": "airbornetrooper82573",
   "entry_point": "manager_v19.py",
@@ -26,6 +26,24 @@
     ">=2.0.0"
   ],
   "versions": [
+    {
+      "version": "2.1.1",
+      "released": "2026-12-14",
+      "ledmatrix_min": "2.0.0",
+      "notes": "Apply saved provider, viewer and display settings through LEDMatrix hot reload."
+    },
+    {
+      "version": "2.1.0",
+      "released": "2026-12-14",
+      "ledmatrix_min": "2.0.0",
+      "notes": "Tofa and Silo library rotation, recent additions and history. Silo signed artwork."
+    },
+    {
+      "version": "2.0.1",
+      "released": "2026-12-14",
+      "ledmatrix_min": "2.0.0",
+      "notes": "Fix Tofa episode labels and artwork. Filter settings by server and mask credentials."
+    },
     {
       "version": "2.0.0",
       "released": "2026-12-13",
@@ -151,6 +169,12 @@
       "released": "2026-09-09",
       "ledmatrix_min": "2.0.0",
       "notes": "Initial native Plex Showtime release"
+    }
+  ],
+  "widgets": [
+    {
+      "name": "showtime-server",
+      "script": "showtime-server.js"
     }
   ]
 }
