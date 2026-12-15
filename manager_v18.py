@@ -1,4 +1,4 @@
-"""Plex Showtime v1.9.1: scroll full long titles without core scroll-state mode.
+"""Showtime v1.9.1: scroll full long titles without core scroll-state mode.
 
 Keep all v1.9.0 selection, TV artwork, user filters, and persistent sessions.
 The main LEDMatrix scrolling-state flag caused text distortion in the user's

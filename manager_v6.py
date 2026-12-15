@@ -1,4 +1,4 @@
-"""Plex Showtime v1.4.1 for ChuckBuilds LEDMatrix.
+"""Showtime v1.4.1 for ChuckBuilds LEDMatrix.
 
 Improves Recently Added TV episode presentation so the marquee clearly shows
 both the series name and episode name, with season/episode numbering included
@@ -11,11 +11,11 @@ from manager_v5 import PlexShowtimePlugin as PlexShowtimePluginV140
 
 
 class PlexShowtimePlugin(PlexShowtimePluginV140):
-    """Plex Showtime with improved Recently Added episode typography."""
+    """Showtime with improved Recently Added episode typography."""
 
     def __init__(self, plugin_id, config, display_manager, cache_manager, plugin_manager):
         super().__init__(plugin_id, config, display_manager, cache_manager, plugin_manager)
-        self.logger.info("Plex Showtime v1.4.1 TV episode display formatting enabled")
+        self.logger.info("Showtime v1.4.1 TV episode display formatting enabled")
 
     @staticmethod
     def _episode_code(item) -> str:

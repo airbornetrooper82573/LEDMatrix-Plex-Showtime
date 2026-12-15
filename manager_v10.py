@@ -1,4 +1,4 @@
-"""Plex Showtime v1.5.2 for ChuckBuilds LEDMatrix.
+"""Showtime v1.5.2 for ChuckBuilds LEDMatrix.
 
 Makes Recently Added TV resolution deterministic by using Plex ratingKey-based
 metadata endpoints with fallbacks, and never allows an unresolved show/season
@@ -12,11 +12,11 @@ from manager_v9 import PlexShowtimePlugin as PlexShowtimePluginV151
 
 
 class PlexShowtimePlugin(PlexShowtimePluginV151):
-    """Plex Showtime with robust Recently Added TV episode resolution."""
+    """Showtime with robust Recently Added TV episode resolution."""
 
     def __init__(self, plugin_id, config, display_manager, cache_manager, plugin_manager):
         super().__init__(plugin_id, config, display_manager, cache_manager, plugin_manager)
-        self.logger.info("Plex Showtime v1.5.2 strict TV episode resolution enabled")
+        self.logger.info("Showtime v1.5.2 strict TV episode resolution enabled")
 
     @staticmethod
     def _canonical_metadata_base(element) -> str:
@@ -81,7 +81,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV151):
         show_name = self._container_show_name(element)
         if not base:
             self.logger.warning(
-                "Plex Showtime TV container has no usable metadata key: %s",
+                "Showtime TV container has no usable metadata key: %s",
                 self._safe_tv_attrs(element),
             )
             return None
@@ -101,7 +101,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV151):
             )
 
         self.logger.info(
-            "Plex Showtime resolving TV container attrs=%s base=%s",
+            "Showtime resolving TV container attrs=%s base=%s",
             self._safe_tv_attrs(element),
             base,
         )
@@ -109,12 +109,12 @@ class PlexShowtimePlugin(PlexShowtimePluginV151):
         for path in endpoints:
             candidates = self._episode_candidates_from_path(path, show_name)
             if not candidates:
-                self.logger.info("Plex Showtime TV resolver found no episodes at %s", path)
+                self.logger.info("Showtime TV resolver found no episodes at %s", path)
                 continue
 
             item = candidates[0][1]
             self.logger.info(
-                "Plex Showtime resolved TV -> show='%s' episode='%s' code=%s via=%s",
+                "Showtime resolved TV -> show='%s' episode='%s' code=%s via=%s",
                 item.grandparent_title or show_name or "<unknown>",
                 item.title or "<unknown>",
                 self._episode_code(item) or "<none>",
@@ -123,7 +123,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV151):
             return item
 
         self.logger.warning(
-            "Plex Showtime failed to resolve Recently Added TV container: %s",
+            "Showtime failed to resolve Recently Added TV container: %s",
             self._safe_tv_attrs(element),
         )
         return None
@@ -195,7 +195,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV151):
             counts[original_category] += 1
 
         self.logger.info(
-            "Plex Showtime RECENTLY ADDED v1.5.2: Plex types=%s selected=%s pool=%d "
+            "Showtime RECENTLY ADDED v1.5.2: Plex types=%s selected=%s pool=%d "
             "resolved_tv=%d skipped_unresolved_tv=%d suppressed=%d",
             raw_types or "none",
             counts,

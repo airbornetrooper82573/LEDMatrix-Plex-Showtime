@@ -1,4 +1,4 @@
-"""Plex Showtime v1.6.0 for ChuckBuilds LEDMatrix.
+"""Showtime v1.6.0 for ChuckBuilds LEDMatrix.
 
 Adds independent horizontal scrolling for long TV series names and episode
 lines, and fixes subtitle clipping by laying out TV rows from actual font
@@ -14,7 +14,7 @@ from manager_v11 import PlexShowtimePlugin as PlexShowtimePluginV153
 
 
 class PlexShowtimePlugin(PlexShowtimePluginV153):
-    """Plex Showtime with dual-row TV marquee scrolling."""
+    """Showtime with dual-row TV marquee scrolling."""
 
     def __init__(self, plugin_id, config, display_manager, cache_manager, plugin_manager):
         super().__init__(plugin_id, config, display_manager, cache_manager, plugin_manager)
@@ -31,7 +31,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV153):
         self.tv_row_gap = max(0, min(4, int(config.get("tv_row_gap", 1))))
 
         self.logger.info(
-            "Plex Showtime v1.6.0 TV scrolling: title=%s episode=%s "
+            "Showtime v1.6.0 TV scrolling: title=%s episode=%s "
             "title_speed=%.1f episode_speed=%.1f row_gap=%d",
             self.enable_title_scroll,
             self.enable_episode_scroll,

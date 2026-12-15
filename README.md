@@ -1,6 +1,6 @@
 # Showtime
 
-Plex, Tofa and Silo display plugin for [ChuckBuilds/LEDMatrix](https://github.com/ChuckBuilds/LEDMatrix), inspired by Tronbyt's Plex Showtime app.
+Plex, Tofa and Silo display plugin for [ChuckBuilds/LEDMatrix](https://github.com/ChuckBuilds/LEDMatrix).
 
 ## Showtime 2.1.1
 
@@ -13,7 +13,7 @@ Install this repository as a third-party LEDMatrix plugin using the LEDMatrix Pl
 Repository:
 
 ```text
-https://github.com/airbornetrooper82573/LEDMatrix-Plex-Showtime
+https://github.com/airbornetrooper82573/LEDMatrix-Showtime
 ```
 
 ## Configuration
@@ -81,8 +81,8 @@ Fills the display with artwork and overlays the source and title.
 ## Artwork Modes
 
 - `auto` — background art normally, poster/thumb when summaries are enabled
-- `poster` — prefer Plex thumb/poster art
-- `background` — prefer Plex background art
+- `poster` — prefer poster art
+- `background` — prefer background art
 
 ## Plex Token
 

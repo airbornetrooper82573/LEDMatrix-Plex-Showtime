@@ -1,4 +1,4 @@
-"""Plex Showtime v1.4.0 for ChuckBuilds LEDMatrix.
+"""Showtime v1.4.0 for ChuckBuilds LEDMatrix.
 
 Adds configurable show-level duplicate suppression for Recently Added TV
 episodes so bulk season imports do not dominate the rotation pool.
@@ -10,7 +10,7 @@ from manager_v4 import PlexItem, PlexShowtimePlugin as PlexShowtimePluginV130
 
 
 class PlexShowtimePlugin(PlexShowtimePluginV130):
-    """Plex Showtime with duplicate suppression for recently added episodes."""
+    """Showtime with duplicate suppression for recently added episodes."""
 
     def __init__(self, plugin_id, config, display_manager, cache_manager, plugin_manager):
         super().__init__(plugin_id, config, display_manager, cache_manager, plugin_manager)
@@ -23,7 +23,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV130):
         )
 
         self.logger.info(
-            "Plex Showtime v1.4.0 episode suppression: enabled=%s per_show=%d",
+            "Showtime v1.4.0 episode suppression: enabled=%s per_show=%d",
             self.suppress_recent_episode_duplicates,
             self.recently_added_episodes_per_show,
         )
@@ -99,7 +99,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV130):
                 break
 
         self.logger.info(
-            "Plex Showtime RECENTLY ADDED: Plex types=%s selected=%s pool=%d "
+            "Showtime RECENTLY ADDED: Plex types=%s selected=%s pool=%d "
             "episode_shows=%d suppressed=%d",
             raw_types or "none",
             counts,

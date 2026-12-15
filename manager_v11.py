@@ -1,4 +1,4 @@
-"""Plex Showtime v1.5.3 for ChuckBuilds LEDMatrix.
+"""Showtime v1.5.3 for ChuckBuilds LEDMatrix.
 
 Fixes Recently Added TV metadata by querying TV library sections directly for
 real episode objects (type=4, sorted by addedAt desc) instead of trying to
@@ -12,11 +12,11 @@ from manager_v10 import PlexShowtimePlugin as PlexShowtimePluginV152
 
 
 class PlexShowtimePlugin(PlexShowtimePluginV152):
-    """Plex Showtime with direct TV episode retrieval for Recently Added."""
+    """Showtime with direct TV episode retrieval for Recently Added."""
 
     def __init__(self, plugin_id, config, display_manager, cache_manager, plugin_manager):
         super().__init__(plugin_id, config, display_manager, cache_manager, plugin_manager)
-        self.logger.info("Plex Showtime v1.5.3 direct Recently Added TV episode queries enabled")
+        self.logger.info("Showtime v1.5.3 direct Recently Added TV episode queries enabled")
 
     def _tv_section_keys(self):
         root = self._request_xml("/library/sections")
@@ -30,7 +30,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV152):
             if section_type == "show" and key:
                 keys.append(key)
 
-        self.logger.info("Plex Showtime TV library sections=%s", keys)
+        self.logger.info("Showtime TV library sections=%s", keys)
         return keys
 
     def _recent_tv_episode_items(self) -> List[object]:
@@ -67,7 +67,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV152):
                 # diagnostic for any server/agent that omits them.
                 if not item.grandparent_title or not item.title:
                     self.logger.warning(
-                        "Plex Showtime TV episode missing display metadata: attrs=%s",
+                        "Showtime TV episode missing display metadata: attrs=%s",
                         self._safe_tv_attrs(element),
                     )
 
@@ -114,14 +114,14 @@ class PlexShowtimePlugin(PlexShowtimePluginV152):
                 break
 
         self.logger.info(
-            "Plex Showtime direct TV Recently Added: raw_episodes=%d pool=%d unique_shows=%d",
+            "Showtime direct TV Recently Added: raw_episodes=%d pool=%d unique_shows=%d",
             raw_count,
             len(items),
             len(show_counts),
         )
         for item in items[:10]:
             self.logger.info(
-                "Plex Showtime TV pool item -> show='%s' episode='%s' code=%s",
+                "Showtime TV pool item -> show='%s' episode='%s' code=%s",
                 item.grandparent_title or "<missing>",
                 item.title or "<missing>",
                 self._episode_code(item) or "<none>",
@@ -166,7 +166,7 @@ class PlexShowtimePlugin(PlexShowtimePluginV152):
         combined = non_tv_items + tv_items
 
         self.logger.info(
-            "Plex Showtime RECENTLY ADDED v1.5.3: movies=%d music=%d tv_episodes=%d total=%d",
+            "Showtime RECENTLY ADDED v1.5.3: movies=%d music=%d tv_episodes=%d total=%d",
             counts["movie"],
             counts["music"],
             len(tv_items),
