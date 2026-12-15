@@ -3,66 +3,535 @@
   "type": "object",
   "title": "Showtime Configuration",
   "properties": {
-    "enabled": {"type": "boolean", "default": true},
-    "display_duration": {"type": "number", "default": 20, "minimum": 1, "maximum": 300},
-    "plex_url": {"type": "string", "description": "Plex server URL, for example http://192.168.1.50:32400"},
-    "plex_token": {"type": "string", "description": "Plex authentication token (X-Plex-Token)"},
-    "show_playing": {"type": "boolean", "default": true},
-    "now_playing_users": {"type": "array", "items": {"type": "string", "minLength": 1}, "default": [], "uniqueItems": true, "description": "Optional allowlist for Now Playing. Enter Plex user display names/usernames or user IDs. Empty means all users are allowed."},
-    "show_now_playing_user": {"type": "boolean", "default": false, "description": "Show the accepted Plex user name in the Now Playing metadata row."},
-    "now_playing_user_prefix": {"type": "string", "default": "USER", "minLength": 1, "maxLength": 20, "description": "Label shown before the Plex user name when show_now_playing_user is enabled."},
-    "show_recently_added": {"type": "boolean", "default": true},
-    "show_recently_played": {"type": "boolean", "default": true},
-    "show_library": {"type": "boolean", "default": true},
-    "filter_movies": {"type": "boolean", "default": true},
-    "filter_tv": {"type": "boolean", "default": true},
-    "filter_music": {"type": "boolean", "default": false},
-    "balanced_rotation": {"type": "boolean", "default": true, "description": "Balance non-live source selection and Recently Added movie/TV/music categories with round-robin rotation instead of weighting by pool size."},
-
-    "recently_added_movies_limit": {"type": "integer", "default": 10, "minimum": 0, "maximum": 100},
-    "recently_added_tv_limit": {"type": "integer", "default": 10, "minimum": 0, "maximum": 100},
-    "recently_added_tv_shows_limit": {"type": "integer", "default": 10, "minimum": 0, "maximum": 100},
-    "recently_added_tv_episodes_limit": {"type": "integer", "default": 10, "minimum": 0, "maximum": 100},
-    "recently_added_music_limit": {"type": "integer", "default": 10, "minimum": 0, "maximum": 100},
-    "suppress_recent_episode_duplicates": {"type": "boolean", "default": true},
-    "recently_added_episodes_per_show": {"type": "integer", "default": 1, "minimum": 1, "maximum": 20},
-    "resolve_recent_tv_to_episode": {"type": "boolean", "default": true},
-
-    "recently_played_movies_limit": {"type": "integer", "default": 10, "minimum": 0, "maximum": 100},
-    "recently_played_tv_limit": {"type": "integer", "default": 10, "minimum": 0, "maximum": 100},
-    "recently_played_music_limit": {"type": "integer", "default": 10, "minimum": 0, "maximum": 100},
-
-    "show_heading": {"type": "boolean", "default": true},
-    "show_year": {"type": "boolean", "default": true},
-    "show_summary": {"type": "boolean", "default": false},
-    "layout": {"type": "string", "enum": ["auto", "marquee", "artwork_info", "full_artwork"], "default": "auto"},
-    "artwork_mode": {"type": "string", "enum": ["auto", "poster", "background"], "default": "auto"},
-    "prefer_series_artwork_for_tv": {"type": "boolean", "default": true, "description": "For TV episodes, prefer show-level poster/backdrop artwork from Plex when available."},
-    "artwork_width": {"type": "integer", "default": 72, "minimum": 32, "maximum": 160},
-    "accent_width": {"type": "integer", "default": 2, "minimum": 1, "maximum": 8},
-    "title_font_size": {"type": "integer", "default": 11, "minimum": 6, "maximum": 18},
-    "subtitle_font_size": {"type": "integer", "default": 7, "minimum": 5, "maximum": 12},
-    "heading_font_size": {"type": "integer", "default": 6, "minimum": 5, "maximum": 10},
-
-    "enable_title_scroll": {"type": "boolean", "default": true, "description": "Scroll media/show titles horizontally when they exceed the configured trigger percentage of the available title area."},
-    "title_scroll_speed": {"type": "number", "default": 14, "minimum": 1, "maximum": 60},
-    "title_scroll_pause": {"type": "number", "default": 1.25, "minimum": 0, "maximum": 10},
-    "title_scroll_gap": {"type": "integer", "default": 28, "minimum": 8, "maximum": 128},
-    "title_scroll_fps": {"type": "integer", "default": 15, "minimum": 5, "maximum": 30},
-    "scroll_trigger_ratio": {"type": "number", "default": 0.85, "minimum": 0.5, "maximum": 1.0, "description": "Start title scrolling when text width exceeds this fraction of the available row width."},
-    "enable_episode_scroll": {"type": "boolean", "default": true},
-    "episode_scroll_speed": {"type": "number", "default": 14, "minimum": 1, "maximum": 60},
-    "episode_scroll_pause": {"type": "number", "default": 1.25, "minimum": 0, "maximum": 10},
-    "episode_scroll_gap": {"type": "integer", "default": 28, "minimum": 8, "maximum": 128},
-    "episode_scroll_trigger_ratio": {"type": "number", "default": 0.70, "minimum": 0.4, "maximum": 1.0, "description": "Start TV episode-line scrolling when the subtitle reaches this fraction of the available width."},
-    "tv_row_gap": {"type": "integer", "default": 1, "minimum": 0, "maximum": 4},
-    "media_row_gap": {"type": "integer", "default": 1, "minimum": 0, "maximum": 4, "description": "Vertical pixel gap between heading, title, and subtitle for movies and other standard media."},
-
-    "show_panel_dividers": {"type": "boolean", "default": false},
-    "panel_width": {"type": "integer", "default": 64, "minimum": 16, "maximum": 256},
-    "recent_count": {"type": "integer", "default": 20, "minimum": 1, "maximum": 100},
-    "live_priority": {"type": "boolean", "default": false}
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "media_provider": {
+      "type": "string",
+      "enum": [
+        "plex",
+        "tofa",
+        "silo"
+      ],
+      "default": "plex",
+      "description": "Select your media server.",
+      "title": "Media server",
+      "x-options": {
+        "labels": {
+          "plex": "Plex",
+          "tofa": "Tofa",
+          "silo": "Silo"
+        }
+      }
+    },
+    "plex_url": {
+      "type": "string",
+      "description": "Plex server URL, for example http://192.168.1.50:32400",
+      "x-widget": "showtime-server",
+      "title": "Plex server URL"
+    },
+    "plex_token": {
+      "type": "string",
+      "description": "Plex authentication token (X-Plex-Token)",
+      "format": "password",
+      "x-widget": "password-input",
+      "writeOnly": true,
+      "title": "Plex token"
+    },
+    "tofa_url": {
+      "type": "string",
+      "description": "Tofa direct server URL",
+      "title": "Tofa server URL"
+    },
+    "tofa_api_key": {
+      "type": "string",
+      "format": "password",
+      "description": "Tofa read-only API key",
+      "x-widget": "password-input",
+      "writeOnly": true,
+      "title": "Tofa read-only API key"
+    },
+    "silo_url": {
+      "type": "string",
+      "description": "Silo server URL",
+      "title": "Silo server URL"
+    },
+    "silo_api_key": {
+      "type": "string",
+      "format": "password",
+      "description": "Silo admin:sessions:summary:read API key",
+      "x-widget": "password-input",
+      "writeOnly": true,
+      "title": "Silo API key"
+    },
+    "silo_profile_key": {
+      "type": "string",
+      "title": "Silo profile API key (optional)",
+      "description": "Use a profile key for catalog and history, or leave blank to reuse the account key.",
+      "format": "password",
+      "writeOnly": true,
+      "x-widget": "password-input"
+    },
+    "silo_profile_id": {
+      "type": "string",
+      "title": "Silo profile ID (for account keys)",
+      "description": "Leave blank when using a profile key."
+    },
+    "display_duration": {
+      "type": "number",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 300,
+      "title": "Display duration (seconds)"
+    },
+    "show_playing": {
+      "type": "boolean",
+      "default": true,
+      "title": "Show Now Playing"
+    },
+    "tofa_recently_added": {
+      "type": "boolean",
+      "default": false,
+      "title": "Tofa · Recently Added",
+      "description": "Newest movies and series"
+    },
+    "tofa_recently_played": {
+      "type": "boolean",
+      "default": false,
+      "title": "Tofa · Recently Played",
+      "description": "Watch history of the connected profile. The Now Playing user filter does not apply."
+    },
+    "tofa_library": {
+      "type": "boolean",
+      "default": false,
+      "title": "Tofa · Library",
+      "description": "Random movies and series"
+    },
+    "silo_recently_added": {
+      "type": "boolean",
+      "default": false,
+      "title": "Silo · Recently Added",
+      "description": "Newest movies and series"
+    },
+    "silo_recently_played": {
+      "type": "boolean",
+      "default": false,
+      "title": "Silo · Recently Played",
+      "description": "Watch history of the connected profile. The Now Playing user filter does not apply."
+    },
+    "silo_library": {
+      "type": "boolean",
+      "default": false,
+      "title": "Silo · Library",
+      "description": "Random movies and series"
+    },
+    "now_playing_users": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": [],
+      "uniqueItems": true,
+      "description": "Only filters live sessions. History comes from the connected profile.",
+      "title": "Now Playing users"
+    },
+    "show_now_playing_user": {
+      "type": "boolean",
+      "default": false,
+      "description": "Include the viewer name or account ID when available.",
+      "title": "Show viewer name or ID",
+      "x-advanced": true
+    },
+    "now_playing_user_prefix": {
+      "type": "string",
+      "default": "USER",
+      "minLength": 1,
+      "maxLength": 20,
+      "description": "Label before the viewer name or ID.",
+      "x-advanced": true
+    },
+    "show_recently_added": {
+      "type": "boolean",
+      "default": true,
+      "description": "Plex only; ignored for Tofa and Silo."
+    },
+    "show_recently_played": {
+      "type": "boolean",
+      "default": true,
+      "description": "Plex only; ignored for Tofa and Silo."
+    },
+    "show_library": {
+      "type": "boolean",
+      "default": true,
+      "description": "Plex only; ignored for Tofa and Silo."
+    },
+    "filter_movies": {
+      "type": "boolean",
+      "default": true,
+      "title": "Include movies"
+    },
+    "filter_tv": {
+      "type": "boolean",
+      "default": true,
+      "title": "Include TV shows"
+    },
+    "filter_music": {
+      "type": "boolean",
+      "default": false,
+      "title": "Include music"
+    },
+    "balanced_rotation": {
+      "type": "boolean",
+      "default": true,
+      "description": "Balance non-live source selection and Recently Added movie/TV/music categories with round-robin rotation instead of weighting by pool size.",
+      "x-advanced": true
+    },
+    "recently_added_movies_limit": {
+      "type": "integer",
+      "default": 10,
+      "minimum": 0,
+      "maximum": 100,
+      "x-advanced": true
+    },
+    "recently_added_tv_limit": {
+      "type": "integer",
+      "default": 10,
+      "minimum": 0,
+      "maximum": 100,
+      "x-advanced": true
+    },
+    "recently_added_tv_shows_limit": {
+      "type": "integer",
+      "default": 10,
+      "minimum": 0,
+      "maximum": 100,
+      "x-advanced": true
+    },
+    "recently_added_tv_episodes_limit": {
+      "type": "integer",
+      "default": 10,
+      "minimum": 0,
+      "maximum": 100,
+      "x-advanced": true
+    },
+    "recently_added_music_limit": {
+      "type": "integer",
+      "default": 10,
+      "minimum": 0,
+      "maximum": 100,
+      "x-advanced": true
+    },
+    "suppress_recent_episode_duplicates": {
+      "type": "boolean",
+      "default": true,
+      "x-advanced": true
+    },
+    "recently_added_episodes_per_show": {
+      "type": "integer",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 20,
+      "x-advanced": true
+    },
+    "resolve_recent_tv_to_episode": {
+      "type": "boolean",
+      "default": true,
+      "x-advanced": true
+    },
+    "recently_played_movies_limit": {
+      "type": "integer",
+      "default": 10,
+      "minimum": 0,
+      "maximum": 100,
+      "x-advanced": true
+    },
+    "recently_played_tv_limit": {
+      "type": "integer",
+      "default": 10,
+      "minimum": 0,
+      "maximum": 100,
+      "x-advanced": true
+    },
+    "recently_played_music_limit": {
+      "type": "integer",
+      "default": 10,
+      "minimum": 0,
+      "maximum": 100,
+      "x-advanced": true
+    },
+    "show_heading": {
+      "type": "boolean",
+      "default": true,
+      "x-advanced": true
+    },
+    "show_year": {
+      "type": "boolean",
+      "default": true,
+      "x-advanced": true
+    },
+    "show_summary": {
+      "type": "boolean",
+      "default": false,
+      "x-advanced": true
+    },
+    "layout": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "marquee",
+        "artwork_info",
+        "full_artwork"
+      ],
+      "default": "auto",
+      "x-advanced": true
+    },
+    "artwork_mode": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "poster",
+        "background"
+      ],
+      "default": "auto"
+    },
+    "prefer_series_artwork_for_tv": {
+      "type": "boolean",
+      "default": true,
+      "description": "For TV episodes, prefer show-level poster/backdrop artwork from Plex when available.",
+      "x-advanced": true
+    },
+    "artwork_width": {
+      "type": "integer",
+      "default": 72,
+      "minimum": 32,
+      "maximum": 160,
+      "x-advanced": true
+    },
+    "accent_width": {
+      "type": "integer",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 8,
+      "x-advanced": true
+    },
+    "title_font_size": {
+      "type": "integer",
+      "default": 11,
+      "minimum": 6,
+      "maximum": 18,
+      "x-advanced": true
+    },
+    "subtitle_font_size": {
+      "type": "integer",
+      "default": 7,
+      "minimum": 5,
+      "maximum": 12,
+      "x-advanced": true
+    },
+    "heading_font_size": {
+      "type": "integer",
+      "default": 6,
+      "minimum": 5,
+      "maximum": 10,
+      "x-advanced": true
+    },
+    "enable_title_scroll": {
+      "type": "boolean",
+      "default": true,
+      "description": "Scroll media/show titles horizontally when they exceed the configured trigger percentage of the available title area.",
+      "x-advanced": true
+    },
+    "title_scroll_speed": {
+      "type": "number",
+      "default": 14,
+      "minimum": 1,
+      "maximum": 60,
+      "x-advanced": true
+    },
+    "title_scroll_pause": {
+      "type": "number",
+      "default": 1.25,
+      "minimum": 0,
+      "maximum": 10,
+      "x-advanced": true
+    },
+    "title_scroll_gap": {
+      "type": "integer",
+      "default": 28,
+      "minimum": 8,
+      "maximum": 128,
+      "x-advanced": true
+    },
+    "title_scroll_fps": {
+      "type": "integer",
+      "default": 15,
+      "minimum": 5,
+      "maximum": 30,
+      "x-advanced": true
+    },
+    "scroll_trigger_ratio": {
+      "type": "number",
+      "default": 0.85,
+      "minimum": 0.5,
+      "maximum": 1,
+      "description": "Start title scrolling when text width exceeds this fraction of the available row width.",
+      "x-advanced": true
+    },
+    "enable_episode_scroll": {
+      "type": "boolean",
+      "default": true,
+      "x-advanced": true
+    },
+    "episode_scroll_speed": {
+      "type": "number",
+      "default": 14,
+      "minimum": 1,
+      "maximum": 60,
+      "x-advanced": true
+    },
+    "episode_scroll_pause": {
+      "type": "number",
+      "default": 1.25,
+      "minimum": 0,
+      "maximum": 10,
+      "x-advanced": true
+    },
+    "episode_scroll_gap": {
+      "type": "integer",
+      "default": 28,
+      "minimum": 8,
+      "maximum": 128,
+      "x-advanced": true
+    },
+    "episode_scroll_trigger_ratio": {
+      "type": "number",
+      "default": 0.7,
+      "minimum": 0.4,
+      "maximum": 1,
+      "description": "Start TV episode-line scrolling when the subtitle reaches this fraction of the available width.",
+      "x-advanced": true
+    },
+    "tv_row_gap": {
+      "type": "integer",
+      "default": 1,
+      "minimum": 0,
+      "maximum": 4,
+      "x-advanced": true
+    },
+    "media_row_gap": {
+      "type": "integer",
+      "default": 1,
+      "minimum": 0,
+      "maximum": 4,
+      "description": "Vertical pixel gap between heading, title, and subtitle for movies and other standard media.",
+      "x-advanced": true
+    },
+    "show_panel_dividers": {
+      "type": "boolean",
+      "default": false,
+      "x-advanced": true
+    },
+    "panel_width": {
+      "type": "integer",
+      "default": 64,
+      "minimum": 16,
+      "maximum": 256,
+      "x-advanced": true
+    },
+    "recent_count": {
+      "type": "integer",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 100,
+      "x-advanced": true
+    },
+    "live_priority": {
+      "type": "boolean",
+      "default": false,
+      "x-advanced": true
+    }
   },
-  "required": ["enabled", "plex_url", "plex_token"],
-  "additionalProperties": false
+  "required": [
+    "enabled"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "media_provider": {
+            "const": "plex"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "plex_url",
+          "plex_token"
+        ],
+        "properties": {
+          "plex_url": {
+            "minLength": 1
+          },
+          "plex_token": {
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "media_provider"
+        ],
+        "properties": {
+          "media_provider": {
+            "const": "tofa"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "tofa_url",
+          "tofa_api_key"
+        ],
+        "properties": {
+          "tofa_url": {
+            "minLength": 1
+          },
+          "tofa_api_key": {
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "media_provider"
+        ],
+        "properties": {
+          "media_provider": {
+            "const": "silo"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "silo_url",
+          "silo_api_key"
+        ],
+        "properties": {
+          "silo_url": {
+            "minLength": 1
+          },
+          "silo_api_key": {
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
 }

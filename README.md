@@ -1,22 +1,10 @@
 # Showtime
 
-Showtime displays media on [LEDMatrix](https://github.com/ChuckBuilds/LEDMatrix). This branch supports Plex. For Plex, Tofa and Silo, see the [multi-server preview](https://github.com/airbornetrooper82573/LEDMatrix-Showtime/tree/showtime-v2).
+Plex, Tofa and Silo display plugin for [ChuckBuilds/LEDMatrix](https://github.com/ChuckBuilds/LEDMatrix).
 
-## Features
+## Showtime 2.1.1
 
-- Full horizontal scrolling for long movie, series, and TV episode text instead of ellipses (active v1.9.1 renderer)
-- Uses the hardware-tested scrolling approach that does not activate LEDMatrix's special scrolling-state mode
-
-- Now Playing from `/status/sessions`
-- Recently Added from `/library/recentlyAdded`
-- Recently Played from Plex history
-- Random movie, TV episode, or music item from Plex libraries
-- Uses Plex-hosted artwork directly; no Home Assistant, TMDB, or Fanart.tv required
-- Active playback is preferred when available
-- Movie, TV, and music filters
-- Auto, artwork+info, and full-artwork layouts
-- Optional heading, year/episode info, and summary
-- Adapts to the LEDMatrix display width and height
+Show what's playing on Plex, Tofa or Silo. When playback stops, rotate through recent additions, watch history and library picks. Long series titles and episode names scroll independently.
 
 ## Installation
 
@@ -29,8 +17,19 @@ https://github.com/airbornetrooper82573/LEDMatrix-Showtime
 ```
 
 ## Configuration
+Choose one server. Saved settings for other servers are retained. Password fields mask credentials on screen. They do not encrypt stored settings or HTTP traffic.
 
-Example:
+- **Plex** uses the server URL and token. Its existing settings are unchanged.
+- **Tofa** uses the direct server URL and a read-only key. Both movie and TV filters must be enabled for untyped playback. Tofa supplies artwork from its server cache.
+- **Silo** uses an admin-owned account key with `admin:sessions:summary:read` for live sessions. For library and images grant `catalog:read`, and for history grant `watch:read`. Supply a separate profile key with those user scopes or use an account key with those scopes and a profile ID. For live artwork, Showtime looks up an unambiguous exact movie or series title. Signed URLs on the Silo server are supported. External storage URLs are skipped.
+
+Now Playing takes priority. Enable Recently Added, Recently Played and Library individually for each server to rotate through idle content. These three options start off for Tofa and Silo. Recently Added uses the newest catalog entries, Library selects a random sample and Recently Played shows the connected profile's history. The Now Playing user filter applies only to live sessions. Leave that filter empty for all users. Under Advanced Settings, Recent Count controls the sample size and Balanced Rotation cycles between sources. Catalog results are cached for one minute.
+
+Click Save Configuration. With LEDMatrix hot reload enabled, Showtime applies saved settings automatically on the next update or display turn. Invalid configurations keep the previous settings active. If the host watcher is disabled, restart the display service after saving. Install the entire plugin folder, including widgets/.
+
+### Plex example
+
+The internal plugin ID remains `plex-showtime` so existing installations keep their settings.
 
 ```json
 {
@@ -61,8 +60,8 @@ Example:
 
 When the plugin updates:
 
-1. If `show_playing` is enabled and Plex has an active session, an active session is selected.
-2. Otherwise the plugin randomly tries enabled sources among Recently Added, Recently Played, and Library.
+1. If `show_playing` is enabled and the selected server has an eligible session, an active session is selected.
+2. Otherwise the plugin cycles through enabled sources, or shuffles them when Balanced Rotation is off.
 3. A random eligible media item is selected from the chosen source.
 
 ## Layouts
@@ -73,11 +72,11 @@ Uses artwork + information on wide displays and full artwork on more compact dis
 
 ### `artwork_info`
 
-Shows cropped Plex artwork on the left and metadata on the remaining display area.
+Shows cropped artwork on the left and metadata on the remaining display area.
 
 ### `full_artwork`
 
-Fills the display with Plex artwork and overlays the source and title.
+Fills the display with artwork and overlays the source and title.
 
 ## Artwork Modes
 
@@ -92,11 +91,22 @@ You need the `X-Plex-Token` for your Plex account/server. Do not commit your rea
 ## Requirements
 
 - LEDMatrix 2.0.0 or newer
-- A reachable Plex Media Server
-- Plex token
+- A reachable Plex, Tofa or Silo server and credentials for that server
 - Pillow
 
 ## Change notes
+
+### 2.1.1
+- Apply saved settings automatically and clear stale sessions, artwork and catalog data.
+
+### 2.1.0
+- Add Tofa and Silo catalog and history sources, plus Silo signed artwork.
+
+### 2.0.1
+- Mask credentials, filter configuration controls by server and fix Tofa artwork and episode titles.
+
+### 2.0.0
+- Rename the plugin to Showtime and add Tofa and Silo Now Playing. The entry point is `manager_v19.py`.
 
 ### 1.9.1 — 2026-10-31
 - Active entry point changed to `manager_v18.py` (the older `manager.py` is legacy and truncates text).
@@ -107,7 +117,7 @@ You need the `X-Plex-Token` for your Plex account/server. Do not commit your rea
 
 ## Initial Release Notes
 
-Version `1.0.0` is the first working implementation. It intentionally uses only Plex APIs and Plex artwork so there are no additional media metadata services to configure.
+Version `1.0.0` is the first working implementation. It intentionally uses only Plex APIs and artwork so there are no additional media metadata services to configure.
 
 ## Credits
 
